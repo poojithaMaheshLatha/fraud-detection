@@ -1,0 +1,14 @@
+data/
+mlruns/
+mlflow.db
+artifacts/runs/
+demo_output/
+reports/drift_report.html
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.venv/
+.env
+.DS_Store
+# artifacts/model/ is committed on purpose: the Docker image and deploys serve it

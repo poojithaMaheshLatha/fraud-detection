@@ -1,0 +1,123 @@
+{
+  "engine": "xgboost",
+  "params": {
+    "learning_rate": 0.011703388679635262,
+    "max_depth": 11,
+    "min_child_weight": 10.502105436744278,
+    "subsample": 0.8540362888980227,
+    "colsample_bytree": 0.3144091460070617,
+    "reg_lambda": 21.99905443150216
+  },
+  "imbalance": "none",
+  "calibration": "platt",
+  "test_metrics": {
+    "pr_auc": 0.7279,
+    "roc_auc": 0.9583,
+    "recall_at_p50": 0.7668,
+    "brier": 0.01807
+  },
+  "n_features": 90,
+  "test_policy_cost": [
+    {
+      "policy": "Approve everything (no model)",
+      "total_cost": 74285.56,
+      "flagged": 0,
+      "flag_rate": 0.0,
+      "frauds_caught": 0,
+      "recall": 0.0,
+      "precision": 0.0,
+      "fraud_dollars_caught": 0.0,
+      "fraud_dollars_missed": 68495.56,
+      "review_cost": 0.0,
+      "savings_vs_no_model": 0.0,
+      "savings_pct": 0.0
+    },
+    {
+      "policy": "Review everything",
+      "total_cost": 120000.0,
+      "flagged": 12000,
+      "flag_rate": 1.0,
+      "frauds_caught": 386,
+      "recall": 1.0,
+      "precision": 0.0322,
+      "fraud_dollars_caught": 68495.56,
+      "fraud_dollars_missed": 0.0,
+      "review_cost": 120000.0,
+      "savings_vs_no_model": -45714.44,
+      "savings_pct": -61.5
+    },
+    {
+      "policy": "Threshold 0.5",
+      "total_cost": 35648.11,
+      "flagged": 260,
+      "flag_rate": 0.0217,
+      "frauds_caught": 215,
+      "recall": 0.557,
+      "precision": 0.8269,
+      "fraud_dollars_caught": 38012.45,
+      "fraud_dollars_missed": 30483.11,
+      "review_cost": 2600.0,
+      "savings_vs_no_model": 38637.45,
+      "savings_pct": 52.0
+    },
+    {
+      "policy": "F1-optimal threshold (0.292)",
+      "total_cost": 29944.45,
+      "flagged": 362,
+      "flag_rate": 0.0302,
+      "frauds_caught": 255,
+      "recall": 0.6606,
+      "precision": 0.7044,
+      "fraud_dollars_caught": 44136.11,
+      "fraud_dollars_missed": 24359.45,
+      "review_cost": 3620.0,
+      "savings_vs_no_model": 44341.11,
+      "savings_pct": 59.7
+    },
+    {
+      "policy": "Cost-optimal threshold (0.080)",
+      "total_cost": 19323.13,
+      "flagged": 855,
+      "flag_rate": 0.0712,
+      "frauds_caught": 311,
+      "recall": 0.8057,
+      "precision": 0.3637,
+      "fraud_dollars_caught": 58847.43,
+      "fraud_dollars_missed": 9648.13,
+      "review_cost": 8550.0,
+      "savings_vs_no_model": 54962.43,
+      "savings_pct": 74.0
+    },
+    {
+      "policy": "Amount-aware rule: p x (amount + fee) > review fee",
+      "total_cost": 17076.37,
+      "flagged": 851,
+      "flag_rate": 0.0709,
+      "frauds_caught": 309,
+      "recall": 0.8005,
+      "precision": 0.3631,
+      "fraud_dollars_caught": 61084.19,
+      "fraud_dollars_missed": 7411.37,
+      "review_cost": 8510.0,
+      "savings_vs_no_model": 57209.19,
+      "savings_pct": 77.0
+    }
+  ],
+  "trained_on": {
+    "source": "synthetic",
+    "rows": 80000,
+    "train_rows": 56000,
+    "train_days": [
+      1,
+      127
+    ]
+  },
+  "last_dt": 15638367,
+  "policy": "amount_aware",
+  "threshold": 0.08,
+  "costs": {
+    "review_fee": 10.0,
+    "chargeback_fee": 15.0
+  },
+  "version": "20261129-230653"
+}
